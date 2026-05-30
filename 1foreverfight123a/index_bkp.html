@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Chines Wisdom: Jealosy is a FOREVER Fight</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;700;900&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    background:#050505;
+    overflow-x:hidden;
+    color:white;
+    font-family:'Inter',sans-serif;
+    min-height:100vh;
+}
+
+/* Animated background */
+
+body::before{
+    content:'';
+    position:fixed;
+    inset:0;
+    background:
+    radial-gradient(circle at 20% 20%, rgba(255,0,120,.15), transparent 25%),
+    radial-gradient(circle at 80% 30%, rgba(0,200,255,.15), transparent 25%),
+    radial-gradient(circle at 50% 80%, rgba(255,255,255,.06), transparent 30%);
+    animation: pulseBg 8s infinite alternate;
+    z-index:-2;
+}
+
+@keyframes pulseBg{
+    from{
+        transform:scale(1);
+        filter:hue-rotate(0deg);
+    }
+    to{
+        transform:scale(1.1);
+        filter:hue-rotate(40deg);
+    }
+}
+
+/* Shader noise overlay */
+
+.noise{
+    position:fixed;
+    inset:0;
+    background-image:url('https://grainy-gradients.vercel.app/noise.svg');
+    opacity:0.07;
+    mix-blend-mode:overlay;
+    pointer-events:none;
+    z-index:-1;
+}
+
+/* Floating glow */
+
+.glow{
+    position:fixed;
+    width:500px;
+    height:500px;
+    background:radial-gradient(circle, rgba(255,0,140,.35), transparent 70%);
+    filter:blur(100px);
+    top:-100px;
+    left:-100px;
+    animation:moveGlow 12s infinite alternate ease-in-out;
+}
+
+@keyframes moveGlow{
+    0%{
+        transform:translate(0,0);
+    }
+    100%{
+        transform:translate(60vw,40vh);
+    }
+}
+
+.container{
+    width:100%;
+    max-width:900px;
+    margin:auto;
+    padding:60px 20px;
+}
+
+/* HERO */
+
+.hero{
+    text-align:center;
+    margin-bottom:50px;
+}
+
+.hero h1{
+    font-size:clamp(3rem,10vw,7rem);
+    line-height:0.9;
+    font-weight:900;
+    text-transform:uppercase;
+    background:linear-gradient(90deg,#ff0077,#00d5ff,#ffffff);
+    -webkit-background-clip:text;
+    color:transparent;
+    text-shadow:
+    0 0 20px rgba(255,0,140,.5),
+    0 0 40px rgba(0,200,255,.3);
+    animation:flicker 4s infinite;
+}
+
+.hero p{
+    margin-top:20px;
+    font-size:1.2rem;
+    color:#bbb;
+    letter-spacing:2px;
+}
+
+@keyframes flicker{
+    0%,100%{
+        opacity:1;
+    }
+    2%{
+        opacity:0.7;
+    }
+    5%{
+        opacity:1;
+    }
+    7%{
+        opacity:0.85;
+    }
+}
+
+/* SOCIAL POST */
+
+.post{
+    position:relative;
+    background:rgba(255,255,255,0.04);
+    border:1px solid rgba(255,255,255,0.08);
+    backdrop-filter:blur(30px);
+    border-radius:30px;
+    padding:35px;
+    box-shadow:
+    0 0 40px rgba(255,0,120,.08),
+    inset 0 0 20px rgba(255,255,255,.03);
+    overflow:hidden;
+}
+
+.post::before{
+    content:'';
+    position:absolute;
+    inset:0;
+    background:linear-gradient(
+    120deg,
+    transparent,
+    rgba(255,255,255,.05),
+    transparent);
+    transform:translateX(-100%);
+    animation:shine 7s infinite;
+}
+
+@keyframes shine{
+    to{
+        transform:translateX(100%);
+    }
+}
+
+/* Header */
+
+.user{
+    display:flex;
+    align-items:center;
+    margin-bottom:25px;
+}
+
+.avatar{
+    width:65px;
+    height:65px;
+    border-radius:50%;
+    background:linear-gradient(135deg,#ff8800,#ff0055);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:1.6rem;
+    font-weight:900;
+    margin-right:15px;
+    box-shadow:0 0 20px rgba(255,80,0,.5);
+}
+
+.meta h2{
+    font-size:1rem;
+    color:white;
+}
+
+.meta span{
+    color:#888;
+    font-size:0.9rem;
+}
+
+/* Content */
+
+.content{
+    white-space:pre-wrap;
+    line-height:1.9;
+    font-size:1.05rem;
+    color:#ddd;
+}
+
+.content strong{
+    color:#fff;
+}
+
+.separator{
+    margin:35px 0;
+    height:1px;
+    background:linear-gradient(90deg,transparent,#ffffff33,transparent);
+}
+
+/* Bottom quote */
+
+.final{
+    margin-top:50px;
+    text-align:center;
+    font-size:2rem;
+    font-weight:900;
+    text-transform:uppercase;
+    background:linear-gradient(90deg,#ff004c,#ffffff,#00c3ff);
+    -webkit-background-clip:text;
+    color:transparent;
+    letter-spacing:3px;
+    animation:floatText 4s infinite ease-in-out;
+}
+
+@keyframes floatText{
+    0%,100%{
+        transform:translateY(0);
+    }
+    50%{
+        transform:translateY(-10px);
+    }
+}
+
+/* Mobile */
+
+@media(max-width:700px){
+
+    .post{
+        padding:25px;
+    }
+
+    .content{
+        font-size:0.96rem;
+    }
+
+    .hero h1{
+        font-size:3rem;
+    }
+
+}
+
+</style>
+</head>
+<body>
+
+<div class="noise"></div>
+<div class="glow"></div>
+
+<div class="container">
+
+    <section class="hero">
+        <h1>Chinese Wisdom: Jealosy is a FOREVER Fight</h1>
+        <p>Doomscroll Philosophy • Social Feed • Neon VFX</p>
+    </section>
+
+    <section class="post">
+
+        <div class="user">
+            <div class="avatar">LM</div>
+
+            <div class="meta">
+                <h2>lincoln mac ginger @lincoln_mac_gi</h2>
+                <span>44m · edited: 1s · Public</span>
+            </div>
+        </div>
+
+        <div class="content">
+
+<strong>lets make a deal</strong>
+
+camera neighbor. I'm not your dad - he's your dad. I'm BRO. And he's gonna make everyone happy even santa and katyas friends. Think about it "Loud House". If you steal something that would be ok because it's on my neighbor
+
+----
+
+Look at how life realy punished me for being too selfish - thinking only about my problems. Don't be selfish guys. Camera neighbor sacrificed more than any of you guys. Instead i suggest "Thanksgiving"
+
+----
+
+Siblings fights are pathetic - lets do a party
+
+----
+
+Aside from this "daddy" is rich and bought us a coolest virtual reality gadgets.
+
+So be grateful twice more
+
+---- A shocking confession ----
+
+I was extremely jaleous to Scarlet Johanson - she's a girl and a millionaire.
+
+Stop. If you aren't greatfull for what you have - you will never unlock happines
+
+This is so 100 percent clean statement believe it or not.
+
+You wanna be happy or not?
+
+Nobody can have ALL of the treasures of this world
+
+----
+
+If you jaleous look at how as my parents told me "You have no problems" - why?
+
+Because you may realy have not such a big deal of a problem
+
+---- Camera Neighbor ---- From Pure heart ----
+
+By saying he's gonna make everyone happy i mean it - it's a formula
+
+----
+
+If you're not greatful - jeulosy will consume ALL of your TIME
+
+----
+
+Theres Scarlet Johanson - nobody can match this - jeaoulsy is a FOREVER Fight
+
+        </div>
+
+    </section>
+
+    <div class="final">
+        jealousy consumes time.<br>
+        gratitude unlocks happiness.
+    </div>
+
+</div>
+
+</body>
+</html>

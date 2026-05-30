@@ -1,0 +1,933 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>One More Collection</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Space+Grotesk:wght@300;400;500;700&display=swap" rel="stylesheet">
+
+<style>
+
+:root{
+  --bg:#f7efe4;
+  --paper:#fffef9;
+  --ink:#222;
+  --accent:#ff8a7a;
+  --accent2:#8ed2ff;
+}
+
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+}
+
+body{
+  font-family:'Space Grotesk',sans-serif;
+  overflow-x:hidden;
+  min-height:100vh;
+  color:var(--ink);
+
+  background:
+    radial-gradient(circle at top left, rgba(255,138,122,.25), transparent 30%),
+    radial-gradient(circle at bottom right, rgba(142,210,255,.25), transparent 30%),
+    linear-gradient(135deg,#f7efe4,#e8dcc8);
+}
+
+body::before{
+  content:"";
+  position:fixed;
+  inset:0;
+  pointer-events:none;
+
+  background-image:
+    linear-gradient(rgba(255,255,255,.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,.05) 1px, transparent 1px);
+
+  background-size:40px 40px;
+}
+
+header{
+  position:sticky;
+  top:0;
+  z-index:20;
+
+  padding:24px;
+
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+
+  backdrop-filter:blur(14px);
+
+  background:rgba(255,255,255,.35);
+
+  border-bottom:1px solid rgba(255,255,255,.4);
+}
+
+.title{
+  display:flex;
+  flex-direction:column;
+}
+
+.title h1{
+  font-family:'Caveat',cursive;
+  font-size:clamp(2.8rem,6vw,5rem);
+  line-height:1;
+}
+
+.title span{
+  margin-top:5px;
+  letter-spacing:.35em;
+  text-transform:uppercase;
+  font-size:.7rem;
+  opacity:.7;
+}
+
+.counter{
+  padding:12px 18px;
+  border-radius:999px;
+
+  background:rgba(255,255,255,.45);
+
+  border:1px solid rgba(255,255,255,.5);
+
+  font-weight:700;
+
+  box-shadow:0 10px 30px rgba(0,0,0,.08);
+}
+
+.gallery{
+  width:min(1600px,95%);
+  margin:50px auto 120px;
+
+  display:grid;
+  grid-template-columns:repeat(auto-fill,minmax(240px,1fr));
+
+  gap:38px;
+}
+
+.card{
+  position:relative;
+
+  background:#fffef9;
+
+  padding:14px 14px 70px;
+
+  border-radius:8px;
+
+  overflow:hidden;
+
+  cursor:pointer;
+
+  transform:rotate(calc(var(--r) * 1deg));
+
+  transition:.35s ease;
+
+  box-shadow:
+    0 14px 35px rgba(0,0,0,.15),
+    0 5px 14px rgba(0,0,0,.08);
+}
+
+.card:hover{
+  transform:rotate(0deg) scale(1.04) translateY(-10px);
+
+  z-index:10;
+
+  box-shadow:
+    0 30px 70px rgba(0,0,0,.2),
+    0 10px 30px rgba(0,0,0,.12);
+}
+
+.card::before{
+  content:"";
+  position:absolute;
+  inset:0;
+
+  pointer-events:none;
+
+  background:linear-gradient(135deg,rgba(255,255,255,.25),transparent 60%);
+}
+
+.card img{
+  width:100%;
+
+  aspect-ratio:4/5;
+
+  object-fit:cover;
+
+  border-radius:4px;
+
+  display:block;
+
+  background:#ddd;
+}
+
+.caption{
+  position:absolute;
+
+  left:20px;
+  bottom:16px;
+
+  font-family:'Caveat',cursive;
+
+  font-size:1.5rem;
+
+  color:#444;
+}
+
+.sticker{
+  position:fixed;
+
+  z-index:3;
+
+  padding:12px 18px;
+
+  border-radius:999px;
+
+  background:rgba(255,255,255,.45);
+
+  border:1px solid rgba(255,255,255,.4);
+
+  backdrop-filter:blur(10px);
+
+  box-shadow:0 10px 30px rgba(0,0,0,.12);
+
+  font-weight:700;
+
+  animation:float 5s ease-in-out infinite;
+}
+
+.sticker.one{
+  top:120px;
+  left:20px;
+
+  transform:rotate(-7deg);
+}
+
+.sticker.two{
+  right:20px;
+  bottom:20px;
+
+  transform:rotate(7deg);
+
+  animation-delay:-2s;
+}
+
+@keyframes float{
+
+  0%,100%{
+    transform:translateY(0px) rotate(-5deg);
+  }
+
+  50%{
+    transform:translateY(-12px) rotate(3deg);
+  }
+
+}
+
+.viewer{
+  position:fixed;
+
+  inset:0;
+
+  display:none;
+
+  align-items:center;
+  justify-content:center;
+
+  background:rgba(0,0,0,.9);
+
+  backdrop-filter:blur(12px);
+
+  z-index:999;
+}
+
+.viewer.active{
+  display:flex;
+}
+
+.viewer-inner{
+  width:min(94vw,1500px);
+  height:min(92vh,1000px);
+
+  position:relative;
+
+  overflow:hidden;
+
+  border-radius:28px;
+
+  background:rgba(255,255,255,.05);
+
+  border:1px solid rgba(255,255,255,.08);
+
+  box-shadow:0 40px 120px rgba(0,0,0,.45);
+}
+
+.stage{
+  width:100%;
+  height:100%;
+
+  overflow:hidden;
+
+  display:flex;
+  align-items:center;
+  justify-content:center;
+
+  cursor:grab;
+}
+
+.stage.grabbing{
+  cursor:grabbing;
+}
+
+.stage img{
+  max-width:none;
+  max-height:none;
+
+  user-select:none;
+  -webkit-user-drag:none;
+
+  border-radius:18px;
+
+  box-shadow:0 30px 80px rgba(0,0,0,.45);
+
+  transform-origin:center center;
+}
+
+.topbar{
+  position:absolute;
+
+  top:20px;
+  left:20px;
+  right:20px;
+
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+
+  z-index:20;
+}
+
+.filename{
+  color:white;
+
+  background:rgba(255,255,255,.12);
+
+  padding:12px 18px;
+
+  border-radius:999px;
+
+  backdrop-filter:blur(10px);
+}
+
+.controls{
+  display:flex;
+  gap:10px;
+}
+
+.btn{
+  width:50px;
+  height:50px;
+
+  border:none;
+
+  border-radius:50%;
+
+  cursor:pointer;
+
+  color:white;
+
+  font-size:1.1rem;
+
+  background:rgba(255,255,255,.12);
+
+  backdrop-filter:blur(10px);
+
+  transition:.25s ease;
+}
+
+.btn:hover{
+  background:rgba(255,255,255,.24);
+
+  transform:scale(1.08);
+}
+
+.btn.active{
+  background:rgba(255,138,122,.55);
+
+  box-shadow:0 0 25px rgba(255,138,122,.55);
+}
+
+.nav{
+  position:absolute;
+
+  top:50%;
+
+  transform:translateY(-50%);
+
+  width:72px;
+  height:72px;
+
+  border:none;
+
+  border-radius:50%;
+
+  cursor:pointer;
+
+  color:white;
+
+  font-size:2rem;
+
+  z-index:20;
+
+  background:rgba(255,255,255,.12);
+
+  backdrop-filter:blur(10px);
+
+  transition:.25s ease;
+}
+
+.nav:hover{
+  background:rgba(255,255,255,.24);
+
+  transform:translateY(-50%) scale(1.06);
+}
+
+.prev{
+  left:20px;
+}
+
+.next{
+  right:20px;
+}
+
+.zoom{
+  position:absolute;
+
+  left:50%;
+
+  transform:translateX(-50%);
+
+  color:white;
+
+  background:rgba(255,255,255,.12);
+
+  padding:12px 18px;
+
+  border-radius:999px;
+
+  backdrop-filter:blur(10px);
+
+  font-weight:700;
+}
+
+#zoomLabel{
+  bottom:20px;
+}
+
+#modeLabel{
+  bottom:75px;
+}
+
+@media(max-width:700px){
+
+  .gallery{
+    grid-template-columns:repeat(auto-fill,minmax(170px,1fr));
+    gap:24px;
+  }
+
+  .nav{
+    width:54px;
+    height:54px;
+    font-size:1.5rem;
+  }
+
+  .sticker{
+    display:none;
+  }
+
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="sticker one">📸 vintage social feed</div>
+<div class="sticker two">✦ swipe memories</div>
+
+<header>
+
+  <div class="title">
+    <h1>One More Collection</h1>
+    <span>polaroid social archive</span>
+  </div>
+
+  <div class="counter">32 memories</div>
+
+</header>
+
+<section class="gallery" id="gallery"></section>
+
+<div class="viewer" id="viewer">
+
+  <div class="viewer-inner">
+
+    <button class="nav prev" id="prev">‹</button>
+    <button class="nav next" id="next">›</button>
+
+    <div class="stage" id="stage">
+      <img id="viewerImg">
+    </div>
+
+    <div class="topbar">
+
+      <div class="filename" id="filename"></div>
+
+      <div class="controls">
+
+        <button class="btn" id="shuffleBtn">⤮</button>
+
+        <button class="btn" id="slideshowBtn">▶</button>
+
+        <button class="btn" id="zoomOut">−</button>
+
+        <button class="btn" id="zoomIn">+</button>
+
+        <button class="btn" id="reset">⟳</button>
+
+        <button class="btn" id="close">✕</button>
+
+      </div>
+
+    </div>
+
+    <div class="zoom" id="modeLabel">
+      manual mode
+    </div>
+
+    <div class="zoom" id="zoomLabel">
+      100%
+    </div>
+
+  </div>
+
+</div>
+
+<script>
+
+const images = [
+
+"1col001.jpg",
+"1col007.jpg",
+"1col013.jpg",
+"1col019.jpg",
+"1col025.jpg",
+"1col031.jpg",
+
+"1col002.jpg",
+"1col008.jpg",
+"1col014.jpg",
+"1col020.jpg",
+"1col026.jpg",
+"1col032.jpg",
+
+"1col003.jpg",
+"1col009.jpg",
+"1col015.jpg",
+"1col021.jpg",
+"1col027.jpg",
+
+"1col004.jpg",
+"1col010.jpg",
+"1col016.jpg",
+"1col022.jpg",
+"1col028.jpg",
+
+"1col005.jpg",
+"1col011.jpg",
+"1col017.jpg",
+"1col023.jpg",
+"1col029.jpg",
+
+"1col006.jpg",
+"1col012.jpg",
+"1col018.jpg",
+"1col024.jpg",
+"1col030.jpg"
+
+];
+
+const gallery = document.getElementById("gallery");
+
+images.forEach((img,index)=>{
+
+  const card = document.createElement("div");
+
+  card.className = "card";
+
+  card.style.setProperty("--r",(Math.random()*10-5).toFixed(2));
+
+  card.innerHTML = `
+
+    <img src="${img}" alt="${img}">
+
+    <div class="caption">
+      memory #${String(index+1).padStart(2,"0")}
+    </div>
+
+  `;
+
+  card.onclick = ()=>openViewer(index);
+
+  gallery.appendChild(card);
+
+});
+
+const viewer = document.getElementById("viewer");
+const viewerImg = document.getElementById("viewerImg");
+const filename = document.getElementById("filename");
+const zoomLabel = document.getElementById("zoomLabel");
+const modeLabel = document.getElementById("modeLabel");
+const stage = document.getElementById("stage");
+
+const shuffleBtn = document.getElementById("shuffleBtn");
+const slideshowBtn = document.getElementById("slideshowBtn");
+
+let current = 0;
+
+let scale = 1;
+let pointX = 0;
+let pointY = 0;
+
+let start = {x:0,y:0};
+
+let panning = false;
+
+let slideshow = null;
+
+let randomMode = false;
+
+function openViewer(index){
+
+  current = index;
+
+  updateViewer();
+
+  viewer.classList.add("active");
+
+  document.body.style.overflow = "hidden";
+
+}
+
+function closeViewer(){
+
+  viewer.classList.remove("active");
+
+  document.body.style.overflow = "";
+
+}
+
+function updateViewer(){
+
+  viewerImg.src = images[current];
+
+  filename.textContent = images[current];
+
+  resetTransform();
+
+}
+
+function resetTransform(){
+
+  scale = 1;
+  pointX = 0;
+  pointY = 0;
+
+  applyTransform();
+
+}
+
+function applyTransform(){
+
+  viewerImg.style.transform =
+    `translate(${pointX}px, ${pointY}px) scale(${scale})`;
+
+  zoomLabel.textContent = `${Math.round(scale*100)}%`;
+
+}
+
+function zoom(value){
+
+  scale += value;
+
+  scale = Math.min(Math.max(1,scale),6);
+
+  applyTransform();
+
+}
+
+function nextImage(){
+
+  if(randomMode){
+
+    let next;
+
+    do{
+
+      next = Math.floor(Math.random()*images.length);
+
+    } while(next === current);
+
+    current = next;
+
+  } else {
+
+    current = (current+1)%images.length;
+
+  }
+
+  updateViewer();
+
+}
+
+function previousImage(){
+
+  current = (current-1+images.length)%images.length;
+
+  updateViewer();
+
+}
+
+function toggleRandom(){
+
+  randomMode = !randomMode;
+
+  shuffleBtn.classList.toggle("active");
+
+  modeLabel.textContent = randomMode
+    ? "random mode enabled"
+    : "sequential mode";
+
+}
+
+function toggleSlideshow(){
+
+  if(slideshow){
+
+    clearInterval(slideshow);
+
+    slideshow = null;
+
+    slideshowBtn.classList.remove("active");
+
+    slideshowBtn.innerHTML = "▶";
+
+    modeLabel.textContent = randomMode
+      ? "random cycle paused"
+      : "cycle paused";
+
+  } else {
+
+    slideshow = setInterval(nextImage,2500);
+
+    slideshowBtn.classList.add("active");
+
+    slideshowBtn.innerHTML = "❚❚";
+
+    modeLabel.textContent = randomMode
+      ? "random cycling"
+      : "sequential cycling";
+
+  }
+
+}
+
+document.getElementById("close").onclick = closeViewer;
+
+document.getElementById("zoomIn").onclick = ()=>zoom(.2);
+
+document.getElementById("zoomOut").onclick = ()=>zoom(-.2);
+
+document.getElementById("reset").onclick = resetTransform;
+
+document.getElementById("next").onclick = nextImage;
+
+document.getElementById("prev").onclick = previousImage;
+
+shuffleBtn.onclick = toggleRandom;
+
+slideshowBtn.onclick = toggleSlideshow;
+
+viewer.addEventListener("click",(e)=>{
+
+  if(e.target === viewer){
+
+    closeViewer();
+
+  }
+
+});
+
+document.addEventListener("keydown",(e)=>{
+
+  if(!viewer.classList.contains("active")) return;
+
+  if(e.key === "Escape") closeViewer();
+
+  if(e.key === "ArrowRight") nextImage();
+
+  if(e.key === "ArrowLeft") previousImage();
+
+  if(e.key === "+") zoom(.2);
+
+  if(e.key === "-") zoom(-.2);
+
+  if(e.key === " "){
+
+    e.preventDefault();
+
+    toggleSlideshow();
+
+  }
+
+  if(e.key.toLowerCase() === "r"){
+
+    toggleRandom();
+
+  }
+
+});
+
+stage.addEventListener("mousedown",(e)=>{
+
+  if(scale <= 1) return;
+
+  panning = true;
+
+  stage.classList.add("grabbing");
+
+  start = {
+
+    x:e.clientX - pointX,
+    y:e.clientY - pointY
+
+  };
+
+});
+
+window.addEventListener("mouseup",()=>{
+
+  panning = false;
+
+  stage.classList.remove("grabbing");
+
+});
+
+window.addEventListener("mousemove",(e)=>{
+
+  if(!panning) return;
+
+  pointX = e.clientX - start.x;
+
+  pointY = e.clientY - start.y;
+
+  applyTransform();
+
+});
+
+stage.addEventListener("wheel",(e)=>{
+
+  e.preventDefault();
+
+  const delta = e.deltaY > 0 ? -.15 : .15;
+
+  zoom(delta);
+
+},{passive:false});
+
+let touchDistance = null;
+
+stage.addEventListener("touchstart",(e)=>{
+
+  if(e.touches.length === 1){
+
+    panning = true;
+
+    start = {
+
+      x:e.touches[0].clientX - pointX,
+      y:e.touches[0].clientY - pointY
+
+    };
+
+  }
+
+  if(e.touches.length === 2){
+
+    touchDistance = getDistance(
+      e.touches[0],
+      e.touches[1]
+    );
+
+  }
+
+});
+
+stage.addEventListener("touchmove",(e)=>{
+
+  if(e.touches.length === 1 && panning && scale > 1){
+
+    pointX = e.touches[0].clientX - start.x;
+
+    pointY = e.touches[0].clientY - start.y;
+
+    applyTransform();
+
+  }
+
+  if(e.touches.length === 2){
+
+    const newDistance = getDistance(
+      e.touches[0],
+      e.touches[1]
+    );
+
+    const delta = (newDistance - touchDistance) * .003;
+
+    scale += delta;
+
+    scale = Math.min(Math.max(1,scale),6);
+
+    touchDistance = newDistance;
+
+    applyTransform();
+
+  }
+
+});
+
+stage.addEventListener("touchend",()=>{
+
+  panning = false;
+
+});
+
+function getDistance(a,b){
+
+  return Math.hypot(
+    b.clientX - a.clientX,
+    b.clientY - a.clientY
+  );
+
+}
+
+</script>
+
+</body>
+</html>

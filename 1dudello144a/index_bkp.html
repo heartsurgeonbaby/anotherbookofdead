@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mango-Bango DUDE! | TMNT Art Viewer</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Bangers&family=Orbitron:wght@400;700&display=swap');
+
+:root{
+    --green:#37ff00;
+    --darkgreen:#123b0f;
+    --orange:#ff8c00;
+    --yellow:#fff56b;
+    --bg:#050805;
+}
+
+body{
+    margin:0;
+    font-family:Orbitron,sans-serif;
+    background:
+        radial-gradient(circle at top, rgba(55,255,0,.15), transparent 40%),
+        linear-gradient(180deg,#0a1308,#020302);
+    color:white;
+}
+
+header{
+    text-align:center;
+    padding:50px 20px 30px;
+}
+
+header h1{
+    font-family:Bangers,cursive;
+    font-size:clamp(3rem,10vw,6rem);
+    color:var(--yellow);
+    text-shadow:0 0 10px var(--orange), 4px 4px 0 #000, 8px 8px 0 var(--darkgreen);
+    transform:rotate(-2deg);
+    letter-spacing:4px;
+}
+
+header p{
+    color:#98ff80;
+    letter-spacing:2px;
+    margin-top:10px;
+}
+
+.viewer-shell{
+    width:min(1600px,95vw);
+    margin:auto;
+    padding-bottom:50px;
+}
+
+.toolbar{
+    display:flex;
+    gap:10px;
+    align-items:center;
+    flex-wrap:wrap;
+    padding:15px;
+    background:#111;
+    border:2px solid var(--green);
+    border-radius:16px;
+    margin-bottom:15px;
+}
+
+.toolbar button{
+    background:#1f3519;
+    color:var(--yellow);
+    border:2px solid var(--green);
+    padding:10px 18px;
+    border-radius:10px;
+    cursor:pointer;
+    font-weight:bold;
+}
+
+.toolbar button:hover{
+    background:var(--green);
+    color:#000;
+}
+
+#zoomSlider{
+    flex:1;
+    min-width:200px;
+}
+
+.viewer{
+    height:80vh;
+    overflow:hidden;
+    position:relative;
+    background:#000;
+    border-radius:24px;
+    border:3px solid var(--green);
+    cursor:grab;
+}
+
+.viewer.dragging{
+    cursor:grabbing;
+}
+
+.viewer img{
+    position:absolute;
+    left:50%;
+    top:50%;
+    transform-origin:center;
+    user-select:none;
+    max-width:none;
+    max-height:none;
+}
+
+#zoomLabel{
+    font-weight:bold;
+    color:var(--yellow);
+    min-width:50px;
+    text-align:right;
+}
+</style>
+</head>
+<body>
+
+<header>
+    <h1>Mango-Bango DUDE!</h1>
+    <p>🥭 Turtle Power • Neon Sewer Art Viewer • Cowabunga!</p>
+</header>
+
+<div class="viewer-shell">
+
+    <div class="toolbar">
+        <button id="zoomOut">−</button>
+        <input type="range" id="zoomSlider" min="0.5" max="8" step="0.1" value="1">
+        <button id="zoomIn">+</button>
+        <button id="resetBtn">RESET</button>
+        <button id="fullscreenBtn">FULLSCREEN</button>
+        <span id="zoomLabel">100%</span>
+    </div>
+
+    <div class="viewer" id="viewer">
+        <img id="art" src="1drw001.jpg" draggable="false" alt="Artwork">
+    </div>
+
+</div>
+
+<script>
+const img = document.getElementById("art");
+const viewer = document.getElementById("viewer");
+const slider = document.getElementById("zoomSlider");
+const zoomLabel = document.getElementById("zoomLabel");
+
+let scale = 1;
+let posX = 0;
+let posY = 0;
+let dragging = false;
+let startX = 0;
+let startY = 0;
+
+function updateView(){
+    img.style.transform = `translate(calc(-50% + ${posX}px), calc(-50% + ${posY}px)) scale(${scale})`;
+    zoomLabel.textContent = Math.round(scale*100) + "%";
+    slider.value = scale;
+}
+
+function setScale(value){
+    scale = Math.max(0.5, Math.min(8, value));
+    updateView();
+}
+
+document.getElementById("zoomIn").onclick = () => setScale(scale+0.2);
+document.getElementById("zoomOut").onclick = () => setScale(scale-0.2);
+slider.oninput = e => setScale(parseFloat(e.target.value));
+document.getElementById("resetBtn").onclick = () => { scale=1; posX=0; posY=0; updateView(); };
+document.getElementById("fullscreenBtn").onclick = () => {
+    if(!document.fullscreenElement){ viewer.requestFullscreen(); } 
+    else { document.exitFullscreen(); }
+};
+
+viewer.addEventListener("wheel", e => {
+    e.preventDefault();
+    if(e.deltaY<0){ setScale(scale+0.1); } else { setScale(scale-0.1); }
+},{passive:false});
+
+viewer.addEventListener("mousedown", e => {
+    dragging=true;
+    viewer.classList.add("dragging");
+    startX=e.clientX - posX;
+    startY=e.clientY - posY;
+});
+window.addEventListener("mouseup", ()=>{ dragging=false; viewer.classList.remove("dragging"); });
+window.addEventListener("mousemove", e => {
+    if(!dragging) return;
+    posX=e.clientX - startX;
+    posY=e.clientY - startY;
+    updateView();
+});
+
+updateView();
+</script>
+
+</body>
+</html>

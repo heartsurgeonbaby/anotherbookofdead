@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Doofey Drawblings Inc</title>
+
+<style>
+    *{
+        margin:0;
+        padding:0;
+        box-sizing:border-box;
+    }
+
+    body{
+        background:#ece7df;
+        color:#222;
+        font-family:"Trebuchet MS", sans-serif;
+        overflow-x:hidden;
+        background-image:
+            repeating-linear-gradient(
+                0deg,
+                rgba(0,0,0,0.025),
+                rgba(0,0,0,0.025) 1px,
+                transparent 1px,
+                transparent 4px
+            );
+    }
+
+    header{
+        text-align:center;
+        padding:50px 20px 30px;
+    }
+
+    header h1{
+        font-size:4rem;
+        letter-spacing:3px;
+        color:#222;
+        text-shadow:
+            1px 1px 0 #fff,
+            2px 2px 0 rgba(0,0,0,0.15);
+        transform:rotate(-1deg);
+    }
+
+    header p{
+        margin-top:10px;
+        font-size:1.1rem;
+        color:#555;
+        font-style:italic;
+    }
+
+    .gallery{
+        width:95%;
+        max-width:1400px;
+        margin:20px auto 80px;
+        display:grid;
+        grid-template-columns:repeat(auto-fit,minmax(320px,1fr));
+        gap:35px;
+    }
+
+    .card{
+        position:relative;
+        background:#f8f5ef;
+        border:2px solid #333;
+        padding:18px;
+        box-shadow:
+            8px 8px 0 rgba(0,0,0,0.15),
+            inset 0 0 0 1px rgba(255,255,255,0.6);
+        transition:0.35s ease;
+        overflow:hidden;
+        cursor:pointer;
+    }
+
+    .card:hover{
+        transform:translateY(-8px) rotate(-1deg) scale(1.02);
+        box-shadow:
+            16px 16px 0 rgba(0,0,0,0.18);
+    }
+
+    .card::before{
+        content:"";
+        position:absolute;
+        inset:0;
+        background:
+            repeating-linear-gradient(
+                45deg,
+                rgba(0,0,0,0.015),
+                rgba(0,0,0,0.015) 2px,
+                transparent 2px,
+                transparent 5px
+            );
+        pointer-events:none;
+    }
+
+    .frame{
+        position:relative;
+        overflow:hidden;
+        border:3px solid #222;
+        background:#ddd;
+    }
+
+    .frame img{
+        width:100%;
+        display:block;
+        filter:
+            grayscale(100%)
+            contrast(120%)
+            brightness(1.03);
+        transition:0.4s ease;
+    }
+
+    .card:hover img{
+        transform:scale(1.04);
+        filter:
+            grayscale(100%)
+            contrast(135%)
+            brightness(1.08);
+    }
+
+    .caption{
+        margin-top:15px;
+        display:flex;
+        justify-content:space-between;
+        align-items:center;
+    }
+
+    .caption h2{
+        font-size:1.1rem;
+        letter-spacing:1px;
+    }
+
+    .tag{
+        border:1px solid #222;
+        padding:5px 10px;
+        font-size:0.75rem;
+        background:#fff;
+        transform:rotate(-2deg);
+    }
+
+    /* LIGHTBOX */
+
+    .lightbox{
+        position:fixed;
+        inset:0;
+        background:rgba(15,15,15,0.94);
+        display:none;
+        justify-content:center;
+        align-items:center;
+        z-index:999;
+        padding:40px;
+    }
+
+    .lightbox.active{
+        display:flex;
+    }
+
+    .lightbox-content{
+        position:relative;
+        max-width:95%;
+        max-height:95%;
+        animation:fadeIn 0.35s ease;
+    }
+
+    .lightbox img{
+        max-width:100%;
+        max-height:85vh;
+        border:6px solid #f4f1eb;
+        box-shadow:0 0 50px rgba(0,0,0,0.6);
+        filter:grayscale(100%) contrast(130%);
+    }
+
+    .close,
+    .nav{
+        position:absolute;
+        color:#fff;
+        user-select:none;
+        cursor:pointer;
+        font-weight:bold;
+    }
+
+    .close{
+        top:-20px;
+        right:-10px;
+        font-size:3rem;
+    }
+
+    .nav{
+        top:50%;
+        transform:translateY(-50%);
+        font-size:4rem;
+        padding:15px;
+        transition:0.2s;
+    }
+
+    .nav:hover{
+        color:#d8d0c3;
+    }
+
+    .prev{
+        left:-80px;
+    }
+
+    .next{
+        right:-80px;
+    }
+
+    footer{
+        text-align:center;
+        padding:40px 20px;
+        color:#555;
+        font-size:0.95rem;
+    }
+
+    @keyframes fadeIn{
+        from{
+            opacity:0;
+            transform:scale(0.92);
+        }
+        to{
+            opacity:1;
+            transform:scale(1);
+        }
+    }
+
+    @media(max-width:768px){
+
+        header h1{
+            font-size:2.5rem;
+        }
+
+        .nav{
+            font-size:2.5rem;
+        }
+
+        .prev{
+            left:-20px;
+        }
+
+        .next{
+            right:-20px;
+        }
+    }
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>Doofey Drawblings Inc</h1>
+    <p>Pencil Sketch Styled Advanced Viewer Gallery</p>
+</header>
+
+<section class="gallery">
+
+    <div class="card" onclick="openViewer(0)">
+        <div class="frame">
+            <img src="1draw001.jpg" alt="Sketch Drawing 1">
+        </div>
+
+        <div class="caption">
+            <h2>Drawbling #001</h2>
+            <div class="tag">Graphite Study</div>
+        </div>
+    </div>
+
+    <div class="card" onclick="openViewer(1)">
+        <div class="frame">
+            <img src="1draw002.jpg" alt="Sketch Drawing 2">
+        </div>
+
+        <div class="caption">
+            <h2>Drawbling #002</h2>
+            <div class="tag">Shaded Concept</div>
+        </div>
+    </div>
+
+</section>
+
+<div class="lightbox" id="lightbox">
+
+    <div class="lightbox-content">
+
+        <span class="close" onclick="closeViewer()">&times;</span>
+
+        <span class="nav prev" onclick="changeImage(-1)">&#10094;</span>
+
+        <img id="viewerImage" src="" alt="Expanded Drawing">
+
+        <span class="nav next" onclick="changeImage(1)">&#10095;</span>
+
+    </div>
+
+</div>
+
+<footer>
+    © 2026 Doofey Drawblings Inc — Hand-sketched digital imagination
+</footer>
+
+<script>
+    const images = [
+        "1draw001.jpg",
+        "1draw002.jpg"
+    ];
+
+    let currentIndex = 0;
+
+    const lightbox = document.getElementById("lightbox");
+    const viewerImage = document.getElementById("viewerImage");
+
+    function openViewer(index){
+        currentIndex = index;
+        viewerImage.src = images[currentIndex];
+        lightbox.classList.add("active");
+    }
+
+    function closeViewer(){
+        lightbox.classList.remove("active");
+    }
+
+    function changeImage(direction){
+        currentIndex += direction;
+
+        if(currentIndex < 0){
+            currentIndex = images.length - 1;
+        }
+
+        if(currentIndex >= images.length){
+            currentIndex = 0;
+        }
+
+        viewerImage.src = images[currentIndex];
+    }
+
+    document.addEventListener("keydown", function(e){
+
+        if(!lightbox.classList.contains("active")) return;
+
+        if(e.key === "Escape"){
+            closeViewer();
+        }
+
+        if(e.key === "ArrowRight"){
+            changeImage(1);
+        }
+
+        if(e.key === "ArrowLeft"){
+            changeImage(-1);
+        }
+    });
+
+    lightbox.addEventListener("click", function(e){
+        if(e.target === lightbox){
+            closeViewer();
+        }
+    });
+</script>
+
+</body>
+</html>

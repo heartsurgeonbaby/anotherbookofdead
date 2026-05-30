@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>☥ BOOK OF DEAD LIVES AGAIN ☥</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700;900&display=swap');
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    min-height:100vh;
+    font-family:'Cinzel',serif;
+    color:#ffd86b;
+    overflow-x:hidden;
+    background:
+    radial-gradient(circle at top,#5a3300 0%,#1d0f00 35%,#080400 70%,#000 100%);
+}
+
+body::before{
+    content:"";
+    position:fixed;
+    inset:0;
+    pointer-events:none;
+    background:
+    repeating-linear-gradient(
+    90deg,
+    rgba(255,215,0,.025) 0,
+    rgba(255,215,0,.025) 2px,
+    transparent 2px,
+    transparent 80px
+    );
+}
+
+.header{
+    text-align:center;
+    padding:60px 20px 30px;
+}
+
+.header h1{
+    font-size:clamp(3rem,8vw,6rem);
+    text-shadow:
+    0 0 10px #ffcc33,
+    0 0 30px #ffcc33,
+    0 0 60px #ff9900;
+    letter-spacing:5px;
+}
+
+.header p{
+    margin-top:15px;
+    color:#d4b86d;
+    font-size:1.1rem;
+}
+
+.portal-grid{
+    max-width:1500px;
+    margin:auto;
+    padding:30px;
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+    gap:25px;
+}
+
+.portal{
+    display:block;
+    text-decoration:none;
+    color:#ffd86b;
+    background:linear-gradient(145deg,rgba(60,35,0,.95),rgba(15,8,0,.95));
+    border:2px solid #c79c26;
+    border-radius:25px;
+    padding:30px;
+    transition:.35s;
+    position:relative;
+}
+
+.portal:hover{
+    transform:translateY(-8px) scale(1.03);
+    box-shadow:0 0 25px rgba(255,215,0,.35),0 0 70px rgba(255,180,0,.15);
+}
+
+.icon{
+    text-align:center;
+    font-size:65px;
+    margin-bottom:15px;
+}
+
+.portal h2{
+    text-align:center;
+    font-size:1.2rem;
+    margin-bottom:10px;
+}
+
+.portal p{
+    text-align:center;
+    color:#d0b36a;
+    line-height:1.6;
+}
+
+/* POPUPS */
+.popup{
+    position:fixed;
+    bottom:-800px;
+    right:20px;
+    width:420px;
+    max-width:95%;
+    height:600px;
+    background:#111;
+    border:2px solid gold;
+    transition:.4s;
+    z-index:99999;
+}
+
+.popup.open{
+    bottom:20px;
+}
+
+.popup-header{
+    height:50px;
+    background:#2a1700;
+    color:#ffd86b;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:0 15px;
+    font-weight:bold;
+}
+
+.popup-header button{
+    background:none;
+    border:none;
+    color:#ffd86b;
+    font-size:20px;
+    cursor:pointer;
+}
+
+.popup iframe{
+    width:100%;
+    height:calc(100% - 50px);
+    border:none;
+    background:#fff;
+}
+
+/* SOCIAL */
+.social{
+    max-width:1300px;
+    margin:40px auto;
+    padding:20px;
+}
+
+.card{
+    background:rgba(15,8,0,.92);
+    border:2px solid #b8860b;
+    border-radius:30px;
+    padding:40px;
+}
+
+.profile{
+    display:flex;
+    flex-wrap:wrap;
+    gap:30px;
+    align-items:center;
+}
+
+.avatar{
+    width:180px;
+    height:180px;
+    border-radius:50%;
+    border:5px solid gold;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:75px;
+    background:radial-gradient(circle,#6e4500,#1a0c00);
+}
+
+.info{ flex:1; }
+
+.info h2{ font-size:2rem; }
+
+.info p{ color:#d3b76b; margin-top:10px; }
+
+.buttons{
+    margin-top:25px;
+    display:flex;
+    flex-wrap:wrap;
+    gap:15px;
+}
+
+.buttons a,
+.buttons button{
+    font-family:inherit;
+    font-weight:bold;
+    border:none;
+    cursor:pointer;
+    color:#000;
+    background:#ffd86b;
+    padding:14px 22px;
+    border-radius:12px;
+    transition:.3s;
+    text-decoration:none;
+}
+
+.buttons a:hover,
+.buttons button:hover{
+    background:#fff1a9;
+    transform:translateY(-3px);
+}
+
+/* FOOTER */
+.footer{
+    text-align:center;
+    padding:40px 20px;
+    color:#9d803d;
+}
+</style>
+</head>
+
+<body>
+
+<div class="header">
+    <h1>☥ BOOK OF DEAD LIVES AGAIN ☥</h1>
+    <p>Ancient Social Network • Eternal Tomb Archives • Digital Resurrection</p>
+</div>
+
+<div class="portal-grid" id="grid"></div>
+
+<div class="social">
+<div class="card">
+
+<div class="profile">
+
+<div class="avatar">☥</div>
+
+<div class="info">
+
+<h2>@BookOfDeadLivesAgain</h2>
+<p>Guardian of digital tombs • Eternal wanderer • Collector of lost knowledge</p>
+
+<div class="buttons">
+
+<button onclick="openPopup('chat1')">CHAT I</button>
+<button onclick="openPopup('chat2')">CHAT II</button>
+
+<a href="https://justpaste.it/u/lincoln_mac_gi" target="_blank">
+📜 CREATOR BLOG
+</a>
+
+</div>
+
+</div>
+</div>
+</div>
+</div>
+
+<!-- POPUPS -->
+<div class="popup" id="chat1">
+<div class="popup-header">
+<span>CHAT PORTAL I</span>
+<button onclick="closePopup('chat1')">✕</button>
+</div>
+<iframe src="https://testchat123.onrender.com/"></iframe>
+</div>
+
+<div class="popup" id="chat2">
+<div class="popup-header">
+<span>CHAT PORTAL II</span>
+<button onclick="closePopup('chat2')">✕</button>
+</div>
+<iframe src="https://testchat123-production.up.railway.app/"></iframe>
+</div>
+
+<div class="footer">
+☥ BOOK OF DEAD LIVES AGAIN ☥
+</div>
+
+<script>
+const portals = [
+    {icon:"⚱️", title:"COL CHAMBER", text:"Ancient relics preserved within sacred stone walls.", link:"1col144a/index.html"},
+    {icon:"☠️", title:"DUDELLO CHAMBER", text:"Forgotten echoes from the underworld.", link:"1dudello144a/index.html"},
+    {icon:"👁️", title:"TINYTOONS CHAMBER", text:"Secrets hidden beneath the sands of time.", link:"1tinytoons144a/index.html"},
+    {icon:"📜", title:"LH1 CHAMBER", text:"Sacred scrolls of resurrection.", link:"lh1/index.html"},
+    {icon:"🔥", title:"YT1 CHAMBER", text:"Final gateway beyond the tomb.", link:"yt1/index.html"},
+    {icon:"✎", title:"DUMDRAWBLING", text:"Ancient sketches and symbols.", link:"1dumdrawbling144a/index.html"},
+    {icon:"⚔️", title:"FOREVERFIGHT", text:"Eternal battles carved in stone.", link:"1foreverfight123a/index.html"}
+];
+
+function shuffle(arr){
+    for(let i=arr.length-1;i>0;i--){
+        let j=Math.floor(Math.random()*(i+1));
+        [arr[i],arr[j]]=[arr[j],arr[i]];
+    }
+}
+
+function render(){
+    const grid=document.getElementById("grid");
+    grid.innerHTML="";
+
+    shuffle(portals);
+
+    portals.forEach(p=>{
+        const a=document.createElement("a");
+        a.className="portal";
+        a.href=p.link;
+        a.target="_blank";
+
+        a.innerHTML=`
+            <div class="icon">${p.icon}</div>
+            <h2>${p.title}</h2>
+            <p>${p.text}</p>
+        `;
+
+        grid.appendChild(a);
+    });
+}
+
+function openPopup(id){
+    document.getElementById(id).classList.add("open");
+}
+
+function closePopup(id){
+    document.getElementById(id).classList.remove("open");
+}
+
+render();
+</script>
+
+</body>
+</html>
